@@ -1,0 +1,21 @@
+# Generated figures
+evaluation/output/
+
+# Prototype runtime state (database, event log, cached artifacts)
+fabguard/data/
+
+# Local credentials -- copy setup/.env.example and fill it in
+setup/.env
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
