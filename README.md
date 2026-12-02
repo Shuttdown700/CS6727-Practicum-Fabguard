@@ -1,9 +1,8 @@
 # Securing Tactical Innovation
 
-**A fabrication-layer cybersecurity solution for U.S. Army makerspaces.**
+**A Fabrication-layer Cybersecurity Solution for U.S. Army Makerspaces.**
 
-Brenden M. Shutt · Georgia Institute of Technology · CS/ECE/PUBP 6727
-Cybersecurity Practicum · Fall 2026
+Brenden M. Shutt · Georgia Institute of Technology · Fall 2026
 
 This repository holds everything needed to reproduce the evaluation reported
 in the practicum final report: the prototype service, the laboratory
@@ -12,42 +11,42 @@ results are computed from.
 
 ---
 
-## The research in brief
+## Research Summary
 
-U.S. Army units at division echelon and below now operate makerspaces that
-fabricate components installed on fielded systems, outside the acquisition
-system's qualification processes. The information systems supporting these
+Regular U.S. Army units at division echelon and below commonly operate makerspaces that
+fabricate components installed on fielded systems, outside the tranditional acquisition
+process. The information systems supporting these
 facilities are defended to a recognizable baseline, but that baseline stops
 at the fabrication layer. Three deficiencies persist:
 
-1. technical data moves without integrity verification or provenance;
-2. fabrication workflows produce no auditable activity record; and
-3. identity and attribution resolve to a device rather than to an operator.
+1. Technical data moves without integrity verification or provenance.
+2. Fabrication workflows produce no auditable activity record.
+3. Identity and attribution resolve to a device rather than to an operator.
 
-This research proposes a **conditional architecture** — a locally hosted
-service that mediates the technical data lifecycle — and evaluates it against
+This research proposes a **conditional architecture** consisting of a locally hosted
+service that mediates the technical data lifecycle and evaluates it against
 two criteria across three network variants:
 
 | Variant | Position of the service | Features |
 |---|---|---|
-| **Baseline** | none | current improvised practice |
-| **Observational** | off-path; polls and reports | 5 detective / forensic |
-| **Mediated** | on-path; sole sanctioned route | all 14 |
+| **Baseline** | N/A | Current Practice |
+| **Observational** | Off-Path (polls and reports) | 5 (Detective & Forensic) |
+| **Mediated** | On-path (sole sanctioned path) | 14 (Preventive, Detective, & Forensic) |
 
-**Criterion 1 — risk** is assessed analytically. A threat model of eight risk
+**Criterion 1: risk** is assessed analytically. A threat model of eight risk
 classes and nine attack narratives is decomposed into four attack trees and
 64 scored leaves, using the NIST SP 800-30 Rev. 1 semi-quantitative scales.
 
-**Criterion 2 — burden** is measured empirically. Nine workflows are timed in
+**Criterion 2: burden** is measured empirically. Nine workflows are timed in
 a segmented laboratory network across 130 trials, using four directly
 observed measures: total elapsed time, operator steps, context switches and
 working-memory carries.
 
-Headline results: the mediated variant reduces residual risk across the
-common 47-leaf set by **41.0%** and drives **three of four** attack trees to
-Very Low, at a median operator burden of **1.77×** baseline while cutting
-administrative review time by **88%**. The observational variant reduces risk
-by **6.3%** at negligible operator cost but denies no attack path.
+**Headline Results:** the mediated variant reduces residual risk across the
+common 47-leaf set by **41.0%** and drives **three of the four** attack trees to
+Very Low risk, at a median operator burden of **1.77×** the baseline while cutting
+administrative review time by **88%** relative to the observational variant. The observational variant reduces risk
+by **6.3%** at negligible operator cost and denies no attack path.
 
 ---
 
@@ -88,9 +87,9 @@ Every setup script names its target device in the filename. Nothing in
 
 ---
 
-## Reproducing the evaluation
+## Reproducing the Evaluation
 
-This is the part that needs no hardware. The analysis reads the two
+This needs no hardware. The analysis reads the two
 workbooks in `evaluation/input/` and writes PNG figures to
 `evaluation/output/`.
 
@@ -117,13 +116,14 @@ independent and may be run in any order. Each prints its totals so the
 published figures can be checked against a fresh run:
 
 ```
-leaves   : 64   trees: AN-1, AN-3, AN-5, AN-7
-totals   : Baseline 315   Observational 295   Mediated 186   (common 47-leaf set)
+leaves     : 64   
+trees      : AN-1, AN-3, AN-5, AN-7
+risk score : Baseline 315 | Observational 295 | Mediated 186 (common 47-leaf set)
 ```
 
 `evaluate_sensitivity.py` runs 10,000 Monte Carlo trials under a fixed seed
-(20261009) and takes a couple of seconds. It also prints the acceptance check
-for the deterministic phase — whether the variant ordering survives a
+(20261009) and takes a couple of seconds to complete. It also prints the acceptance check
+for the deterministic phase: whether the variant ordering survives a
 systematic band shift.
 
 ### Figures produced
@@ -145,7 +145,7 @@ systematic band shift.
 The per-variant scoring columns in `Control Traceability Matrix.xlsx` are
 Excel formulas, and the loader reads the **cached result** stored beside each
 one. Any tool that saves the workbook without recalculating discards that
-cache — **openpyxl does exactly this**. The formulas survive; their values do
+cache: **openpyxl does exactly this**. The formulas survive; their values do
 not, and the scripts will refuse to run with an explanatory error.
 
 Edit these workbooks in Excel or LibreOffice only. Never write to them with a
@@ -189,7 +189,7 @@ architecture and the per-feature notes.
 ## Rebuilding the laboratory
 
 Needed only to repeat the burden measurements. The laboratory is three
-network segments — operator, fabrication and storage — on commodity hardware:
+network segments (operator, fabrication and storage) on commodity hardware:
 
 | Role | Device |
 |---|---|
@@ -226,8 +226,7 @@ Degraded-Mode Operation.
 monitoring and application functions share a single device. In a deployed
 makerspace the network is centrally managed and the service would be an
 ordinary host, with segmentation applied by the network team. The
-architecture does not require the service to be the policy enforcement point
-— but it does require an enforcement point the facility can act on, or a
+architecture does not require the service to be the policy enforcement point, but it does require an enforcement point the facility can act on, or a
 break-glass exception inherits enterprise support latency and defeats its own
 purpose.
 

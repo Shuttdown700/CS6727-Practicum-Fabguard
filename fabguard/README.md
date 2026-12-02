@@ -1,4 +1,4 @@
-# fabguard — mediating-service prototype
+# fabguard: A Mediating-Service Prototype
 
 A mediating-service prototype for Army makerspace fabrication workflows.
 All fourteen architecture features, in both operating variants. Python, runs
@@ -11,17 +11,16 @@ One switch picks the variant:
 VARIANT = "mediated"        # or "observational"
 ```
 
-Everything downstream follows from it — which collectors load, which portal
+Everything downstream follows from it: which collectors load, which portal
 routes exist, whether a job can be reconciled at all. That is the comparison
 the evaluation is built on, so it is one line rather than two deployments.
 
 This is a **prototype to demonstrate functionality**, not a production
-service. The limitations section is not boilerplate — it is the part the
-write-up needs.
+service!
 
 ---
 
-## The fourteen features
+## The Fourteen Features
 
 **Shared by both variants (M/O)**
 
@@ -53,7 +52,7 @@ recordable, and the custody record is the reason to mediate the path.
 
 Event logging is in `core/` rather than `features/` because it is not a
 collector: every other feature writes through it. Operator Attribution is
-likewise not a module of its own — it is the `Actor` type that every
+likewise not a module of its own: it is the `Actor` type that every
 mediation call takes, so the device identity cannot be left out by accident.
 
 ### Two kinds of module, deliberately
@@ -117,7 +116,7 @@ python3 -m solution.core.db           # create/migrate, print row counts
 python3 -m solution.core.identity     # list operators
 ```
 
-Each mediation service has a standalone demonstration too — it exercises the
+Each mediation service has a standalone demonstration too. It exercises the
 feature against a scratch database with no portal and no scheduler, and
 prints what happened:
 
@@ -170,7 +169,7 @@ the integrity of a share it can also write to is asserting something it
 cannot support.
 
 **Mediated:** drop the `ro`. The service is the sanctioned write path, so it
-needs to write — and workstation write access should be removed at the Samba
+needs to write and workstation write access should be removed at the Samba
 ACL, which is what makes "sole path" true in fact rather than only in policy.
 Until that is done the service is the *sanctioned* path rather than the only
 one, and Repository Change Detection exists to catch the difference. Say
@@ -260,7 +259,7 @@ sudo chattr +a data/events.jsonl
 
 After that even root cannot rewrite the file without clearing the flag, and
 clearing it is itself an auditable act. The portal shows whether the flag is
-set. Worth doing for the demo — it is a one-line change that materially
+set. Worth doing for the demo as it is a one-line change that materially
 strengthens the claim.
 
 ---
@@ -279,12 +278,12 @@ strengthens the claim.
 State advances per poll rather than per wall-clock second, so a whole print
 steps through in a few calls and the result is deterministic.
 
-`tools/selftest.py` goes further — 96 checks, no hardware. It stands up a mock
+`tools/selftest.py` goes further: 96 checks, no hardware. It stands up a mock
 PrusaLink server that enforces HTTP Digest and answers with the shapes from
 the published OpenAPI spec, including PUT uploads, so the *real* adapter is
 exercised rather than the simulator. It then drives a complete mediated round
 trip — ingest, publish, supersede, revert, retrieve, authorize, transfer,
-observe, verify, reconcile by content hash — tampers with the event log to
+observe, verify, reconcile by content hash; tampers with the event log to
 confirm verification catches both an edited and a deleted record, and finally
 flips `VARIANT` to observational and checks the mediated routes are *absent*
 rather than present-and-disabled.
@@ -298,7 +297,7 @@ reviewer.
 
 **Detection is interval-bound.** A print that starts and finishes between two
 polls is never observed. Detection probability is a function of poll interval
-against print duration — which makes
+against print duration, which makes
 `FEATURE_INTERVALS_S["fabrication_activity"]` the independent variable for
 that part of the evaluation. The same applies to repository snapshots: a file
 modified and restored between two passes leaves no trace. This is a measured
@@ -344,7 +343,7 @@ discovered.
 
 **"Format normalization" is three checks, not normalization.** Ingest runs a
 3MF `post_process` scan (CVE-2023-47268), a container-sanity check, and an
-extension allow-list. A production implementation would re-serialise each
+extension allow-list. A production implementation would re-serialize each
 format through a trusted parser. Describe what it does, not what the feature
 name suggests.
 
@@ -359,7 +358,7 @@ enforced where the share is served.
 
 **Firmware verification is integrity, not authenticity.** The staged image is
 hash-checked against the image an operator recorded, not against a vendor
-signature — Prusa's `.bbf` signing is not a published interface this
+signature. Prusa's `.bbf` signing is not a published interface this
 prototype can check.
 
 **The service does not flash printers, and should not.** Applying firmware is
@@ -386,7 +385,7 @@ identity", and neither half is attribution on its own.
 ## The comparison the two variants produce
 
 Both variants observe the same fabrication events. The difference is not that
-the mediated variant detects more — it is that the mediated variant can say
+the mediated variant detects more, it is that the mediated variant can say
 which events were *allowed*:
 
 | | Observational | Mediated |
